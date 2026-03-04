@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Ooveya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #9f9fff 0, #3b2c59 45%, #090917 100%);
+      --accent-pink: #ff9acb;
+      --accent-blue: #7fd4ff;
+      --accent-lavender: #c7b8ff;
+      --card-bg: rgba(15, 18, 40, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --text-main: #f8f5ff;
+      --text-soft: #d5caea;
+      --envelope-base: #f4f2ff;
+      --envelope-shadow: rgba(9, 7, 28, 0.5);
+      --transition-fast: 200ms cubic-bezier(0.21, 0.47, 0.32, 1.35);
+      --transition-slow: 700ms cubic-bezier(0.16, 0.84, 0.35, 1.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: #050512;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow: visible;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Background glow + blur glass overlay */
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.15), transparent 60%),
+        radial-gradient(circle at 90% 20%, rgba(127, 212, 255, 0.17), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(255, 154, 203, 0.18), transparent 65%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    .content-shell {
+      position: relative;
+      width: 100%;
+      padding: 20px 18px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-top: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.28),
+          rgba(255, 255, 255, 0.08)
+        );
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 8px 18px rgba(0, 0, 0, 0.45);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffb0db, #ff5ea8);
+      box-shadow: 0 0 10px rgba(255, 134, 192, 0.9);
+    }
+
+    .title {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fefbff;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(232, 221, 255, 0.82);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.9;
+    }
+
+    .tap-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+      animation: tapPulse 1.2s ease-out infinite;
+    }
+
+    @keyframes tapPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.25);
+        opacity: 0.25;
+      }
+    }
+
+    /* Sparkles & hearts container */
+    .particle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffffff, rgba(255, 255, 255, 0));
+      opacity: 0.1;
+      animation: floatUp 10s linear infinite;
+      box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.85),
+        0 0 16px rgba(127, 212, 255, 0.85);
+    }
+
+    .particle--large {
+      width: 4px;
+      height: 4px;
+      opacity: 0.18;
+    }
+
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      opacity: 0.12;
+      transform: translate3d(0, 0, 0) scale(0.9);
+      animation: floatHeart 12s ease-in-out infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 50%;
+      height: 80%;
+      background: radial-gradient(circle at 30% 30%, #ffb3da, #ff5ea8);
+      border-radius: 999px 999px 0 0;
+      top: 0;
+    }
+
+    .heart::before {
+      left: 50%;
+      transform-origin: 0 100%;
+      transform: translateX(-1px) rotate(-45deg);
+    }
+
+    .heart::after {
+      left: 0;
+      transform-origin: 100% 100%;
+      transform: translateX(1px) rotate(45deg);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 100%, 0) scale(0.6);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.25;
+      }
+      80% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translate3d(0, -30%, 0) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translate3d(0, 110%, 0) scale(0.7) rotate(-6deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.2;
+      }
+      50% {
+        transform: translate3d(-6px, 30%, 0) scale(1) rotate(4deg);
+        opacity: 0.32;
+      }
+      100% {
+        transform: translate3d(4px, -20%, 0) scale(1.05) rotate(0deg);
+        opacity: 0;
+      }
+    }
+
+    /* Envelope + letter scene */
+    .scene {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 0 12px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 260px;
+      max-width: 86vw;
+      height: 210px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-touch {
+      position: absolute;
+      inset: -16px;
+      border-radius: 28px;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      z-index: 2;
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      width: 85%;
+      height: 26px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.6) 0,
+        transparent 70%
+      );
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(3px);
+      opacity: 0.9;
+      pointer-events: none;
+      transition:
+        opacity 320ms ease-out,
+        transform 320ms cubic-bezier(0.16, 0.84, 0.35, 1.15);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transition:
+        transform 450ms cubic-bezier(0.16, 0.84, 0.35, 1.15),
+        filter 450ms ease-out;
+      filter: drop-shadow(0 20px 40px var(--envelope-shadow));
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(245, 243, 255, 0.96)),
+        radial-gradient(circle at 0 0, rgba(159, 226, 255, 0.4), transparent 55%);
+      overflow: hidden;
+      border: 1px solid rgba(210, 204, 255, 0.9);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 12px 16px rgba(0, 0, 0, 0.18);
+      transition:
+        opacity 380ms ease-out,
+        transform 380ms cubic-bezier(0.16, 0.84, 0.35, 1.15);
+    }
+
+    .envelope-inner-gradient {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(159, 226, 255, 0.72), rgba(255, 154, 203, 0.78));
+      opacity: 0.35;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .envelope-seam {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.6),
+          rgba(230, 228, 255, 0.15)
+        );
+      clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+      opacity: 0.65;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(237, 232, 255, 1));
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      box-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 -10px 20px rgba(53, 38, 102, 0.22);
+    }
+
+    .envelope-ribbon {
+      position: absolute;
+      inset: 26% 10% auto;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(115deg, #ff9acb, #7fd4ff);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.7) inset,
+        0 8px 14px rgba(124, 79, 154, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      opacity: 0.95;
+      transition:
+        opacity 360ms ease-out,
+        transform 360ms cubic-bezier(0.16, 0.84, 0.35, 1.15);
+    }
+
+    .envelope-seal {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff6ff, #ffc1e8);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.85),
+        0 3px 8px rgba(145, 51, 103, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #a72666;
+      transform: translateY(1px);
+    }
+
+    .envelope-seal span {
+      transform: translateY(-1px);
+    }
+
+    .envelope-sparkle {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffffff, rgba(255, 255, 255, 0));
+      opacity: 0.8;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+      animation: sealGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes sealGlow {
+      0%,
+      100% {
+        transform: scale(0.85) translateY(1px);
+        opacity: 0.6;
+      }
+      50% {
+        transform: scale(1.05) translateY(1px);
+        opacity: 1;
+      }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 60%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg);
+      transition:
+        transform var(--transition-slow),
+        opacity 420ms ease-out;
+      z-index: 2;
+    }
+
+    .envelope-flap-inner {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #f8f6ff, #e3ddff),
+        radial-gradient(circle at 0 0, rgba(159, 226, 255, 0.7), transparent 65%);
+      clip-path: polygon(0 0, 100% 0, 50% 94%);
+      border-radius: 18px 18px 18px 18px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 18px 32px rgba(60, 44, 115, 0.42);
+    }
+
+    .envelope-flap-glow {
+      position: absolute;
+      inset: 12% 16% auto;
+      height: 40%;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 70%);
+      opacity: 0.7;
+      mix-blend-mode: screen;
+    }
+
+    /* Letter card */
+    .letter {
+      position: absolute;
+      inset: 14px 12px auto;
+      min-height: 155px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 0 0, #ffffff, #f4f0ff);
+      border: 1px solid rgba(227, 223, 255, 0.96);
+      box-shadow:
+        0 12px 26px rgba(21, 9, 43, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.72) inset;
+      transform: translateY(28px);
+      opacity: 0;
+      transform-origin: center bottom;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      overflow: visible;
+      z-index: 1;
+      transition:
+        transform 620ms cubic-bezier(0.16, 0.84, 0.35, 1.15),
+        opacity 520ms ease-out;
+    }
+
+    .letter-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(245, 243, 255, 1));
+      padding: 14px 16px 12px;
+      overflow: hidden;
+    }
+
+    .letter-inner::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(127, 212, 255, 0.2), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(255, 154, 203, 0.22), transparent 60%);
+      opacity: 0.75;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 6px;
+    }
+
+    .letter-tag {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7c6bd5;
+    }
+
+    .letter-date {
+      font-size: 11px;
+      color: rgba(125, 115, 170, 0.9);
+    }
+
+    .letter-divider {
+      position: relative;
+      z-index: 1;
+      margin: 3px 0 6px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(124, 107, 213, 0),
+        rgba(124, 107, 213, 0.9),
+        rgba(255, 154, 203, 0),
+        rgba(127, 212, 255, 0)
+      );
+      opacity: 0.9;
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 1;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #3b3458;
+    }
+
+    .letter-body strong {
+      font-weight: 700;
+      color: #2d244a;
+    }
+
+    .signature {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2c2148;
+    }
+
+    .signature span {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .emoji-inline {
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif;
+    }
+
+    /* Text fade-in once open */
+    .letter-text {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 520ms ease-out 120ms,
+        transform 520ms cubic-bezier(0.16, 0.84, 0.35, 1.15) 120ms;
+    }
+
+    /* Footer note */
+    .footer {
+      position: relative;
+      text-align: center;
+      font-size: 10px;
+      color: rgba(230, 222, 255, 0.75);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+
+    .footer span {
+      opacity: 0.9;
+    }
+
+    .footer-dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffb3da, #ff5ea8);
+      box-shadow: 0 0 10px rgba(255, 154, 203, 0.9);
+      margin-inline: 6px;
+    }
+
+    /* State: pressed/tap */
+    .envelope-wrapper:active .envelope {
+      transform: translateY(1px) scale(0.985);
+      filter: drop-shadow(0 14px 26px rgba(9, 7, 28, 0.65));
+    }
+
+    /* State: opened */
+    .opened .envelope {
+      transform: translateY(-6px) scale(1.01);
+      filter: drop-shadow(0 24px 40px rgba(3, 3, 16, 0.92));
+    }
+
+    .opened .envelope-body,
+    .opened .envelope-ribbon,
+    .opened .envelope-shadow {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+
+    .opened .envelope-flap {
+      transform: rotateX(-145deg);
+      opacity: 0;
+    }
+
+    .opened .letter {
+      transform: translateY(-20px) scale(1.18);
+      opacity: 1;
+      z-index: 3;
+      transition-delay: 40ms, 40ms;
+    }
+
+    .opened .letter-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Envelope opening sparkles */
+    .burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 160ms ease-out;
+    }
+
+    .burst-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffffff, rgba(255, 255, 255, 0));
+      box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(255, 154, 203, 0.9);
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    .burst-dot--pink {
+      background: radial-gradient(circle, #ffe1f2, #ff9acb);
+    }
+
+    .burst-dot--blue {
+      background: radial-gradient(circle, #e2f6ff, #7fd4ff);
+    }
+
+    .burst-dot--lav {
+      background: radial-gradient(circle, #f1e8ff, #c7b8ff);
+    }
+
+    .burst-animate {
+      animation: burstOut 800ms cubic-bezier(0.16, 0.84, 0.35, 1.15) forwards;
+    }
+
+    @keyframes burstOut {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.25);
+        opacity: 0.9;
+      }
+      45% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--dx), var(--dy), 0) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .opened .burst-layer {
+      opacity: 1;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 360px) {
+      .envelope-wrapper {
+        width: 200px;
+        height: 154px;
+      }
+      .title {
+        font-size: 20px;
+      }
+      .subtitle {
+        font-size: 12px;
+      }
+      .letter {
+        inset: 12px 10px auto;
+        height: 140px;
+      }
+      .letter-body {
+        font-size: 12.5px;
+      }
+    }
+
+    @media (min-width: 481px) {
+      /* Keep layout narrow & centered even on desktop */
+      .app {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="particle-layer" id="particleLayer"></div>
+
+    <div class="content-shell">
+      <div>
+        <div class="header">
+          <div class="chip">
+            <div class="chip-dot"></div>
+            For Ooveya • Birthday Letter
+          </div>
+          <div class="title">Open Your Surprise</div>
+          <div class="subtitle">
+            A small digital note, made just for you.
+          </div>
+          <div class="tap-hint">
+            <div class="tap-circle">tap</div>
+            to open the envelope
+          </div>
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope-touch" id="envelopeTouch"></div>
+
+          <div class="envelope-shadow"></div>
+
+          <!-- Sparkle burst layer -->
+          <div class="burst-layer" id="burstLayer">
+            <div class="burst-dot burst-dot--pink" style="top: 28%; left: 45%; --dx: -40px; --dy: -60px;"></div>
+            <div class="burst-dot burst-dot--blue" style="top: 32%; left: 55%; --dx: 40px; --dy: -70px;"></div>
+            <div class="burst-dot burst-dot--lav" style="top: 26%; left: 50%; --dx: 0px; --dy: -75px;"></div>
+            <div class="burst-dot burst-dot--pink" style="top: 40%; left: 38%; --dx: -55px; --dy: -30px;"></div>
+            <div class="burst-dot burst-dot--blue" style="top: 42%; left: 62%; --dx: 55px; --dy: -40px;"></div>
+          </div>
+
+          <div class="envelope">
+            <div class="envelope-body">
+              <div class="envelope-inner-gradient"></div>
+              <div class="envelope-seam"></div>
+              <div class="envelope-bottom"></div>
+
+              <div class="envelope-ribbon">
+                <div class="envelope-seal">
+                  <span>💙</span>
+                </div>
+                <div class="envelope-sparkle"></div>
+              </div>
+            </div>
+
+            <div class="envelope-flap">
+              <div class="envelope-flap-inner">
+                <div class="envelope-flap-glow"></div>
+              </div>
+            </div>
+
+            <div class="letter">
+              <div class="letter-inner">
+                <div class="letter-header">
+                  <div class="letter-tag">To: Ooveya</div>
+                  <div class="letter-date">From Saravanan</div>
+                </div>
+                <div class="letter-divider"></div>
+
+                <div class="letter-text">
+                  <div class="letter-body">
+                    <strong>Happy Birthday Ooveya</strong>
+                    <span class="emoji-inline"> 🎂✨</span>
+                    <br /><br />
+                    Unna first time paatha naal lendhu,
+                    nee en life la romba special ah feel panna vachuta.
+                    <br /><br />
+                    Un smile ku oru different level magic iruku…
+                    atha paatha udane whole day mood um correct ayidum.
+                    <br /><br />
+                    Un friendship enakku romba romba precious,
+                    life la enna nadandhaalum nee always happy ah irukanum nu dhaan wish.
+                    <br /><br />
+                    Once again da…<br />
+                    <strong>Happy Birthday Ooveya</strong>
+                    <span class="emoji-inline"> 💙</span>
+                    <div class="signature">
+                      – <span>Saravanan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>crafted with love</span>
+        <span class="footer-dot"></span>
+        <span>for your birthday</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating particles & hearts (lightweight)
+    (function () {
+      const particleLayer = document.getElementById("particleLayer");
+      const totalParticles = 22;
+      const totalHearts = 6;
+
+      function createParticle(i) {
+        const p = document.createElement("div");
+        p.className = "particle" + (i % 4 === 0 ? " particle--large" : "");
+        const left = Math.random() * 100;
+        const delay = Math.random() * -10;
+        const duration = 8 + Math.random() * 6;
+        p.style.left = left + "%";
+        p.style.animationDuration = duration + "s";
+        p.style.animationDelay = delay + "s";
+        particleLayer.appendChild(p);
+      }
+
+      function createHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        const left = 10 + Math.random() * 80;
+        const delay = Math.random() * -12;
+        const duration = 10 + Math.random() * 8;
+        h.style.left = left + "%";
+        h.style.animationDuration = duration + "s";
+        h.style.animationDelay = delay + "s";
+        particleLayer.appendChild(h);
+      }
+
+      for (let i = 0; i < totalParticles; i++) createParticle(i);
+      for (let j = 0; j < totalHearts; j++) createHeart();
+    })();
+
+    // Envelope interaction
+    (function () {
+      const wrapper = document.getElementById("envelopeWrapper");
+      const touchArea = document.getElementById("envelopeTouch");
+      const burstLayer = document.getElementById("burstLayer");
+      const burstDots = Array.from(
+        burstLayer.querySelectorAll(".burst-dot")
+      );
+
+      let opened = false;
+      let tapping = false;
+
+      function triggerBurst() {
+        burstDots.forEach((dot) => {
+          dot.classList.remove("burst-animate");
+          // force reflow
+          void dot.offsetWidth;
+          dot.classList.add("burst-animate");
+        });
+      }
+
+      function openEnvelope() {
+        if (opened || tapping) return;
+        tapping = true;
+
+        // subtle tap scale via JS (extra spring)
+        wrapper.style.transition =
+          "transform 220ms cubic-bezier(0.21, 0.47, 0.32, 1.35)";
+        wrapper.style.transform = "scale(0.97) translateY(2px)";
+
+        setTimeout(() => {
+          wrapper.style.transform = "scale(1) translateY(0)";
+          wrapper.classList.add("opened");
+          opened = true;
+          triggerBurst();
+          tapping = false;
+        }, 150);
+      }
+
+      touchArea.addEventListener("click", openEnvelope, { passive: true });
+      touchArea.addEventListener(
+        "touchend",
+        function (e) {
+          e.preventDefault();
+          openEnvelope();
+        },
+        { passive: false }
+      );
+    })();
+  </script>
+</body>
+</html>
